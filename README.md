@@ -25,12 +25,41 @@ Self-hosted identity checks for AI agents via MCP and REST.
 
 # FaceOnLive Face Recognition & Liveness Detection SDK for iOS — On-Device, Offline
 
+<!-- faceonlive-overview:start -->
+<p align="center">
+<img src="https://img.shields.io/badge/platform-iOS-7A5BC4?style=flat-square&logo=apple&logoColor=white" alt="badge">
+<img src="https://img.shields.io/badge/runs-100%25_offline-2A1E3D?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/liveness-passive-C0541A?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/by-FaceOnLive-EC8A3A?style=flat-square" alt="badge">
+</p>
+
+On-device **face recognition SDK for iOS** with passive **liveness detection (anti-spoofing)**, 1:1 face matching and 1:N face identification. Everything runs offline on the phone: no images or biometric data leave the device.
+
+| | |
+| --- | --- |
+| **Platform** | iOS |
+| **Integration** | xcframework · Swift |
+| **Deployment** | On-device — runs inside your app, no backend needed |
+| **Website** | [faceonlive.com](https://faceonlive.com) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+### Highlights
+
+- **Passive liveness detection** — one capture, no blinks or head turns; rejects photo, screen-replay and mask attacks
+- **Face recognition** — detection, 1:1 matching and 1:N identification against your own enrolled people
+- **Private by design** — offline, no cloud calls; biometric data stays on your device or server
+- **Production licensing** — license keys bound to your app id or machine code
+
+### Use cases
+
+eKYC and customer onboarding · access control and face attendance · visitor and workforce check-in · fraud prevention · presentation-attack detection.
+<!-- faceonlive-overview:end -->
+
 Jump: [Quick start](#quick-start) · [Get the library](#get-the-library-runtimezip) · [Run the demo](#run-the-demo) · [SDK License](#sdk-license) · [Setup on your own app](#setup-on-your-own-app) · [About SDK](#about-sdk)
 
 ## Quick start
 
-- [ ] Clone FaceRecognition-LivenessDetection-iOS
-- [ ] Download **`runtime.zip`** from Releases and extract it — [Get the library](#get-the-library-runtimezip)
+- [ ] Clone Face-Recognition-SDK-iOS
+- [ ] Download **`runtime.zip`** from [Releases](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases) and extract it — [Get the library](#get-the-library-runtimezip)
 - [ ] Open `FaceRecognitionSDK.xcodeproj` in Xcode, set your signing Team, and run on a **physical** iPhone
 - [ ] The demo ships with a license key for `com.facesdk.facerecognition.app`; contact FaceOnLive for your own bundle id
 
@@ -52,7 +81,7 @@ Jump: [Quick start](#quick-start) · [Get the library](#get-the-library-runtimez
 | Step | What you need |
 | ---- | ------------- |
 | 1 | macOS with Xcode 15 or newer, and an Apple Developer Team for signing |
-| 2 | `runtime.zip` from the release page — see [Get the library](#get-the-library-runtimezip) |
+| 2 | `runtime.zip` from the [release page](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases) — see [Get the library](#get-the-library-runtimezip) |
 | 3 | A **physical** iPhone. The simulator has no usable camera for liveness |
 | 4 | A license key for your bundle id. The demo already has one for `com.facesdk.facerecognition.app` |
 
@@ -69,10 +98,10 @@ Jump: [Quick start](#quick-start) · [Get the library](#get-the-library-runtimez
 
 The engine binaries are not in git, because they are too large for GitHub. The Release asset is **`runtime.zip`** (not an xcframework zip).
 
-**Download `runtime.zip` from Releases**
+**Download `runtime.zip` from [Releases](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases)**
 
 ```bash
-cd FaceRecognition-LivenessDetection-iOS
+cd Face-Recognition-SDK-iOS
 # Download runtime.zip from the Releases page, then:
 unzip runtime.zip -d Frameworks/
 ```
@@ -132,7 +161,7 @@ Find this, and put your key in place of the demo one:
 
 ```swift
 static let key =
-    "RlBMMQMAAQBRd7YXphKTsuScCyMJAgAA…"
+    "<YOUR_LICENSE_KEY>"
 ```
 
 Rebuild and run. The Settings tab shows the license state, and the engine reports `notActivated`, `licenseInvalid` or `licenseExpired` when a key does not fit the app.
