@@ -233,8 +233,8 @@ let score = FaceDetector.similarity(templateA, templateB)
 Feed **upright, unmirrored** frames to the detector, and mirror boxes on the overlay only. Stills go to a long side of 1280; live frames at ~640 are enough. `CameraFrameUtils` does both for you.
 
 Detector tuning (`patchMode`, `patchSize`, `detectionThreshold`, `maxFaces`,
-`keepPartialFaces`) lives on the engine `FaceRecognitionDetectOptions` — Luxand
-defaults `fast` / `640` / `0.64` / `100` / trim edge faces.
+`keepPartialFaces`) lives on the engine `FaceRecognitionDetectOptions` — the defaults are
+`fast` / `640` / `0.64` / `100` / trim edge faces.
 
 **3. Enroll and identify (1:N)**
 
